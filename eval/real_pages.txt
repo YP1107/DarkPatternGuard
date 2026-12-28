@@ -1,0 +1,27 @@
+﻿# --- Clean / Normal pages (12) — measure false alarms ---
+https://www.gov.uk/consumer-protection-rights
+https://www.gov.uk/online-and-distance-selling-for-businesses
+https://www.citizensadvice.org.uk/consumer/
+https://www.bbc.co.uk/aboutthebbc
+https://www.bbc.co.uk/usingthebbc/terms/
+https://www.wikipedia.org/
+https://en.wikipedia.org/wiki/Dark_pattern
+https://docs.python.org/3/tutorial/index.html
+https://www.nhs.uk/about-us/
+https://www.royalmint.com/aboutus/
+https://www.johnlewis.com/customer-services/help-and-support
+https://www.argos.co.uk/help/
+
+# --- Pricing / Fees / Booking / Policy pages (12) — test real flags ---
+https://www.ryanair.com/gb/en/useful-info/help-centre/fees
+https://www.easyjet.com/en/terms-and-conditions/fees
+https://www.jet2.com/en/terms
+https://www.nationalexpress.com/en/help/tickets-and-booking
+https://www.thetrainline.com/en/help
+https://www.ticketmaster.co.uk/h/terms.html
+https://www.netflix.com/gb/
+https://www.spotify.com/uk/premium/
+https://www.currys.co.uk/services/delivery-installation/delivery.html
+https://www.boots.com/information/delivery-information
+https://www.ikea.com/gb/en/customer-service/services/delivery/
+https://www.amazon.co.uk/gp/help/customer/display.html?nodeId=G201910060

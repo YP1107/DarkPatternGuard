@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrumTickets — Checkout</title>
+<style>
+  :root {
+    --page: #edf1f3;
+    --surface: #ffffff;
+    --ink: #14202b;
+    --muted: #4f5f6c;
+    --line: #d3dbe0;
+    --brand: #0b5e63;
+    --brand-hover: #084a4e;
+    --brand-ink: #ffffff;
+    --focus: #c98a00;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0e161c;
+      --surface: #17222a;
+      --ink: #e8eef2;
+      --muted: #a2b2bd;
+      --line: #2b3b46;
+      --brand: #56b9be;
+      --brand-hover: #7accd0;
+      --brand-ink: #06262a;
+      --focus: #f0b429;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* Header */
+  .site { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .bar {
+    max-width: 1080px; margin: 0 auto; padding: 0.9rem 1.25rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  .logo {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: var(--serif); font-size: 1.4rem; font-weight: 700;
+    letter-spacing: -0.01em; text-decoration: none;
+  }
+  .mark {
+    width: 1.7rem; height: 1.2rem; background: var(--brand); border-radius: 0.2rem;
+    position: relative; display: inline-block;
+  }
+  .mark::before, .mark::after {
+    content: ""; position: absolute; top: 50%; width: 0.45rem; height: 0.45rem;
+    margin-top: -0.225rem; background: var(--surface); border-radius: 50%;
+  }
+  .mark::before { left: -0.225rem; }
+  .mark::after { right: -0.225rem; }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; color: var(--muted); font-size: 0.95rem; }
+  .steps li[aria-current="step"] { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--brand); padding-bottom: 0.15rem; }
+
+  /* Layout */
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  h1 { font-family: var(--serif); font-size: 2.1rem; line-height: 1.15; margin: 0 0 1.5rem; letter-spacing: -0.015em; }
+  h2 { font-family: var(--serif); font-size: 1.3rem; line-height: 1.25; margin: 0 0 0.35rem; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 2rem; align-items: start; }
+  .stack { display: grid; gap: 1.25rem; }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 0.5rem;
+    padding: 1.5rem;
+  }
+  .hint { margin: 0 0 1.1rem; color: var(--muted); max-width: 60ch; }
+
+  /* Extras */
+  .extra {
+    display: flex; align-items: center; gap: 0.8rem; cursor: pointer;
+    font-weight: 600; padding-top: 0.9rem; border-top: 1px solid var(--line);
+  }
+  .extra:first-of-type { border-top: 0; padding-top: 0; }
+  .extra input {
+    appearance: none; -webkit-appearance: none; flex: none;
+    width: 1.4rem; height: 1.4rem; margin: 0;
+    border: 2px solid var(--muted); border-radius: 0.3rem; background: var(--surface);
+    display: grid; place-content: center;
+  }
+  .extra input::after {
+    content: ""; width: 0.7rem; height: 0.7rem; border-radius: 0.1rem;
+    background: var(--brand-ink); transform: scale(0);
+  }
+  .extra input:checked { background: var(--brand); border-color: var(--brand); }
+  .extra input:checked::after { transform: scale(1); }
+  .desc { margin: 0.2rem 0 0.9rem 2.2rem; color: var(--muted); font-size: 0.94rem; }
+
+  /* Pay */
+  .pay-note { margin: 0 0 1.1rem; color: var(--muted); max-width: 60ch; }
+  button.pay {
+    width: 100%; padding: 1rem 1.25rem; border: 0; border-radius: 0.4rem;
+    background: var(--brand); color: var(--brand-ink);
+    font: inherit; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+  }
+  button.pay:hover { background: var(--brand-hover); }
+  .fine { margin: 0.9rem 0 0; color: var(--muted); font-size: 0.88rem; }
+
+  /* Ticket-stub order summary: the one distinctive element */
+  .stub {
+    position: sticky; top: 1.25rem;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 0.6rem;
+    border-left: 0.5rem solid var(--brand);
+  }
+  .stub-top { padding: 1.5rem 1.5rem 1.25rem; }
+  .stub-top h2 { font-size: 1.55rem; margin: 0 0 0.5rem; }
+  .stub-top p { margin: 0.1rem 0; color: var(--muted); }
+  .perf { position: relative; height: 0; border-top: 2px dashed var(--line); margin: 0 0.9rem; }
+  .perf::before, .perf::after {
+    content: ""; position: absolute; top: -0.85rem; width: 1.7rem; height: 1.7rem;
+    background: var(--page); border: 1px solid var(--line); border-radius: 50%;
+  }
+  .perf::before { left: -1.75rem; }
+  .perf::after { right: -1.75rem; }
+  .stub-bottom { padding: 1.25rem 1.5rem 1.5rem; }
+  .row { display: flex; justify-content: space-between; gap: 1rem; margin: 0.45rem 0; }
+  .row b { font-weight: 600; }
+  .row.total { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 1.25rem; font-weight: 700; }
+
+  footer { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem 2.5rem; color: var(--muted); font-size: 0.9rem; }
+  footer p { margin: 0 0 0.4rem; }
+  footer a { margin-right: 1.1rem; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .stub { position: static; order: -1; }
+    h1 { font-size: 1.75rem; }
+    .steps { gap: 1rem; font-size: 0.88rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="#"><span class="mark" aria-hidden="true"></span>BrumTickets</a>
+    <ol class="steps" aria-label="Checkout progress">
+      <li>Basket</li>
+      <li aria-current="step">Checkout</li>
+      <li>Confirmation</li>
+    </ol>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Checkout</h1>
+
+  <div class="grid">
+    <div class="stack">
+      <section class="panel" aria-labelledby="extras-title">
+        <h2 id="extras-title">Optional extras</h2>
+        <p class="hint">Nothing is added to your order unless you tick it.</p>
+
+        <label class="extra"><input type="checkbox"> Ticket protection (£5.99)</label>
+        <p class="desc">Get your money back if you can’t attend.</p>
+
+        <label class="extra"><input type="checkbox"> Printed souvenir programme (£4.50)</label>
+        <p class="desc">Collect it at the venue on the night.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="pay-title">
+        <h2 id="pay-title">Payment</h2>
+        <p class="pay-note">The price shown is the full amount you pay, including VAT.</p>
+        <button class="pay" type="button">Pay £40.00</button>
+        <p class="fine">Your e-tickets are emailed as soon as payment is confirmed.</p>
+      </section>
+    </div>
+
+    <aside class="stub" aria-labelledby="summary-title">
+      <div class="stub-top">
+        <h2 id="summary-title">Symphony Hall Acoustic Night</h2>
+        <p>Symphony Hall, Birmingham</p>
+        <p>Saturday 14 March 2027, 19:30</p>
+      </div>
+      <div class="perf" aria-hidden="true"></div>
+      <div class="stub-bottom">
+        <p class="row">Quantity: <b>2 tickets</b></p>
+        <p class="row">Ticket price: <b>£20.00 each</b></p>
+        <p class="row">Delivery: <b>Free e-ticket</b></p>
+        <p class="row total">Total: <strong>£40.00</strong></p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <p>BrumTickets is a fictional shop built for testing DarkPatternGuard.</p>
+  <p><a href="#">Help</a> <a href="#">Terms</a> <a href="#">Privacy</a></p>
+</footer>
+
+</body>
+</html>

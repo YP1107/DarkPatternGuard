@@ -1,0 +1,24 @@
+# secrets and local config
+.env
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# data that must not be committed
+data/cma_guidance/*
+!data/cma_guidance/SOURCES.md
+data/snapshots/
+mysql_data/
+
+# logs, editors, OS, tooling
+*.log
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+.github/modernize/
